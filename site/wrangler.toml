@@ -1,5 +1,11 @@
-# ルートドメイン kakuni-lab.com のサイト（2026-10-01に kakuni-lab-hub フォルダから移設）。
-# GitHub Actions（.github/workflows/deploy-site.yml）からデプロイする。
+# ルートドメイン kakuni-lab.com の配信（Worker「kakuni-lab-hub」の静的配信）。
+#
+# 2026-12-02 から kakuni-lab.com は「住みやすさ駅前スコア」（eki-facility-app）そのもの。
+# AdSense の6回目の不承認のあと、ルートにあった別サイト（データ記事と海外発送の計算機）をやめた。
+# 旧サイトは 削除用フォルダ/2026-12-02_旧ルートサイト/ にある（タグ pre-root-move-site の版の site/）。
+#
+# .github/workflows/deploy-site.yml が eki-facility-app（公開リポジトリ）を ../eki-site に取ってきて
+# frontend を組み立て、その dist をここから配る。eki のデータ更新は毎日の定期実行で反映される。
 name = "kakuni-lab-hub"
 compatibility_date = "2026-08-15"
 
@@ -11,6 +17,8 @@ workers_dev = false
 #   書くと Actions の APIトークンにDNS編集権限が要り、無ければデプロイが落ちる。
 
 [assets]
-# build.mjs が content/ と public/ から書き出す先
-directory = "./dist"
+directory = "../eki-site/frontend/dist"
+# 静的HTMLの無いURLは dist/404.html を404で返す（ソフト404を作らない）。
+# html_handling は既定（auto-trailing-slash）: /shinjuku は shinjuku.html を返し、/shinjuku/ と
+# /shinjuku.html は /shinjuku へ転送する。Cloudflare Pages のときと同じURLになる
 not_found_handling = "404-page"

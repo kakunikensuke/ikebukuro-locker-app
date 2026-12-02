@@ -1,6 +1,14 @@
 # ikebukuro-locker-app（コインロッカー検索アプリ）
 
-## 🔴 2026-10-01 ロッカー検索は撤退。このリポジトリはルートサイト kakuni-lab.com の置き場になった
+## 🔴 2026-12-02 kakuni-lab.com は「住みやすさ駅前スコア」になった（旧ルートサイトはやめた）
+
+- AdSense の6回目も「有用性の低いコンテンツ」で不承認（12-02通知）。ユーザーの判断で、ルートにあった別サイト（データ記事・海外発送の計算機）をやめ、**kakuni-lab.com そのものを eki-facility-app（駅前スコア）にした**
+- **`site/` には `wrangler.toml` だけ**。`.github/workflows/deploy-site.yml` が eki-facility-app（公開リポジトリ）を `eki-site/` に取ってきて `frontend` を組み立て、`frontend/dist` を Worker「kakuni-lab-hub」の静的配信で配る。毎日 JST 08:00 の定期実行と、手動・`site/**` への push で動く。**サイトの中身を直すときは eki-facility-app を直す**（ここではない）
+- 旧サイトのうち駅とロッカーの記事20本は eki-facility-app の `frontend/content/articles/` に移し、旧URLはそちらの `public/_redirects` で301。海外発送の記事6本・計算機・ロッカー検索の振り返りは移していない（404）
+- **旧サイト一式は `削除用フォルダ/2026-12-02_旧ルートサイト/`**（タグ `pre-root-move-site` の `site/`）。写真のクレジットもそこの `data/photo-credits.json` にある（今は写真を使っていない）。下の「ルートサイト」の記述は旧サイトの記録
+- locker.kakuni-lab.com の転送先は `https://kakuni-lab.com/articles#lockers`
+
+## 2026-10-01 ロッカー検索は撤退。このリポジトリはルートサイト kakuni-lab.com の置き場になった
 
 - **locker.kakuni-lab.com は全ページを https://kakuni-lab.com/ へ301で転送している**（`locker-redirect/`、
   `deploy-frontend.yml` がこれだけを配信する）。元のアプリ（`frontend/`・`backend/`）はコードとデータを残してあるだけで配信していない。
